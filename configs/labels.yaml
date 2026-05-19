@@ -1,0 +1,49 @@
+labels:
+  - shoe
+  - slipper
+  - toy
+  - charging_cable
+  - sock
+  - plastic_bag
+  - furniture_leg
+  - pet
+  - water_spill
+  - small_obstacle
+  - human_foot
+  - floor_clutter
+
+size_priors_cm:
+  shoe: { width_cm: 11.0, height_cm: 30.0, stop_priority: 2 }
+  slipper: { width_cm: 10.0, height_cm: 27.0, stop_priority: 2 }
+  toy: { width_cm: 12.0, height_cm: 12.0, stop_priority: 2 }
+  charging_cable: { width_cm: 2.0, height_cm: 90.0, stop_priority: 3 }
+  sock: { width_cm: 8.0, height_cm: 22.0, stop_priority: 2 }
+  plastic_bag: { width_cm: 20.0, height_cm: 30.0, stop_priority: 2 }
+  furniture_leg: { width_cm: 5.0, height_cm: 45.0, stop_priority: 1 }
+  pet: { width_cm: 25.0, height_cm: 45.0, stop_priority: 3 }
+  water_spill: { width_cm: 25.0, height_cm: 25.0, stop_priority: 3 }
+  small_obstacle: { width_cm: 8.0, height_cm: 8.0, stop_priority: 2 }
+  human_foot: { width_cm: 10.0, height_cm: 27.0, stop_priority: 3 }
+  floor_clutter: { width_cm: 15.0, height_cm: 15.0, stop_priority: 2 }
+
+class_map_examples:
+  open_images_v7:
+    Footwear: shoe
+    Human foot: human_foot
+    Toy: toy
+    Cat: pet
+    Dog: pet
+    Plastic bag: plastic_bag
+    Corded phone: floor_clutter
+  coco2017:
+    person: human_foot
+    cat: pet
+    dog: pet
+    chair: furniture_leg
+    teddy bear: toy
+    backpack: floor_clutter
+  taco:
+    plastic_bag: plastic_bag
+    other_plastic: floor_clutter
+    shoe: shoe
+    unlabeled_litter: floor_clutter

@@ -1,0 +1,26 @@
+model:
+  weights: models/checkpoints/latest/best.pt
+  backend: ultralytics
+  device: auto
+  imgsz: 960
+  conf_threshold: 0.25
+  iou_threshold: 0.5
+  half: true
+
+camera:
+  intrinsics_config: configs/camera.yaml
+  labels_config: configs/labels.yaml
+
+preprocessing:
+  low_light_enhancement: gamma_clahe_denoise
+  enable_auto_low_light_detection: true
+  low_light_brightness_threshold: 65
+
+navigation:
+  stop_distance_cm: 45
+  caution_distance_cm: 90
+  lateral_clearance_cm: 18
+
+streaming:
+  annotate_frames: true
+  max_fps: 20

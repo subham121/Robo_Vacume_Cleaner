@@ -1,0 +1,105 @@
+datasets:
+  - id: open_images_v7
+    name: Open Images V7
+    task: detection
+    source_url: https://docs.ultralytics.com/datasets/detect/open-images-v7/
+    license: CC BY 2.0
+    format: yolo
+    local_root: data/external/open_images_v7_floor_subset
+    integration_mode: export_required
+    purpose:
+      - wide household object coverage
+      - footwear and human-foot categories
+      - pets and clutter negatives
+    target_classes:
+      - shoe
+      - human_foot
+      - toy
+      - pet
+      - plastic_bag
+
+  - id: coco2017
+    name: COCO 2017
+    task: detection
+    source_url: https://cocodataset.org/dataset/detection-2017.htm
+    license: custom
+    format: coco
+    annotations_path: data/external/coco2017/annotations/instances_train2017.json
+    images_root: data/external/coco2017/train2017
+    purpose:
+      - general objectness prior
+      - pets and person negatives
+      - indoor contextual robustness
+    target_classes:
+      - pet
+      - furniture_leg
+      - toy
+      - floor_clutter
+
+  - id: taco
+    name: TACO
+    task: detection
+    source_url: https://github.com/pedropro/TACO
+    license: MIT
+    format: coco
+    annotations_path: data/external/taco/data/annotations.json
+    images_root: data/external/taco/data
+    purpose:
+      - small clutter and deformable objects
+      - plastic bag and floor trash transfer
+    target_classes:
+      - plastic_bag
+      - floor_clutter
+      - small_obstacle
+
+  - id: exdark
+    name: ExDark
+    task: low_light_detection
+    source_url: https://github.com/cs-chan/Exclusively-Dark-Image-Dataset
+    license: research
+    format: yolo
+    local_root: data/external/exdark_yolo
+    purpose:
+      - low-light robustness
+      - night and dim scene validation
+    target_classes:
+      - pet
+      - human_foot
+      - floor_clutter
+
+  - id: ocid
+    name: OCID
+    task: robotic_indoor_context
+    source_url: https://www.acin.tuwien.ac.at/en/vision-for-robotics/software-tools/object-clutter-indoor-dataset/
+    license: research
+    format: rgbd
+    local_root: data/external/ocid
+    purpose:
+      - cluttered indoor robotics viewpoints
+      - floor texture and occlusion references
+    target_classes:
+      - toy
+      - small_obstacle
+      - floor_clutter
+
+  - id: openloris_object
+    name: OpenLORIS-Object
+    task: robotic_object_recognition
+    source_url: https://lifelong-robotic-vision.github.io/dataset/Data_Object-Recognition.html
+    license: custom
+    format: rgbd_video
+    local_root: data/external/openloris_object
+    purpose:
+      - robot-mounted views
+      - illumination, clutter, occlusion, and scale shift
+    target_classes:
+      - shoe
+      - toy
+      - floor_clutter
+
+output:
+  unified_root: data/processed/floor_obstacles_yolo
+  train_split: 0.7
+  val_split: 0.2
+  test_split: 0.1
+  symlink_images: true

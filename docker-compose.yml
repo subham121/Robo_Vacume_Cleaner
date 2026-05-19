@@ -1,0 +1,35 @@
+services:
+  api-cpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: robotic-vacuum-ai:cpu
+    container_name: robotic-vacuum-ai-cpu
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./configs:/app/configs
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./reports:/app/reports
+    environment:
+      RVAC_RUNTIME_CONFIG: configs/inference/runtime.yaml
+    profiles: ["cpu"]
+
+  api-gpu:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.gpu
+    image: robotic-vacuum-ai:gpu
+    container_name: robotic-vacuum-ai-gpu
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./configs:/app/configs
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./reports:/app/reports
+    environment:
+      RVAC_RUNTIME_CONFIG: configs/inference/runtime.yaml
+    gpus: all
+    profiles: ["gpu"]

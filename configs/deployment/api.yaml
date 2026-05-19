@@ -1,0 +1,7 @@
+api:
+  title: Robotic Vacuum AI Perception API
+  version: 0.1.0
+  host: 0.0.0.0
+  port: 8000
+  max_video_frames: 300
+  websocket_max_fps: 10

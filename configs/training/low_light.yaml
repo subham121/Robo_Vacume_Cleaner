@@ -1,0 +1,36 @@
+inherits: configs/training/base_yolov8n.yaml
+
+experiment:
+  name: yv8n_phase2_low_light
+  stage: phase2_low_light_robustness
+  tags:
+    model_family: yolov8
+    lighting: low_light
+    deployment_target: edge
+
+model:
+  weights: models/checkpoints/phase1/best.pt
+  imgsz: 960
+
+training:
+  epochs: 40
+  batch: 12
+  lr0: 0.0015
+  warmup_epochs: 2.0
+  close_mosaic: 5
+  hsv_v: 0.7
+  mosaic: 0.2
+  mixup: 0.0
+  erasing: 0.15
+
+low_light:
+  enabled: true
+  enhancement_methods:
+    - raw
+    - gamma
+    - clahe
+    - gamma_clahe_denoise
+  synthetic_darkening_prob: 0.5
+  gamma_range: [1.6, 3.0]
+  noise_sigma_range: [5, 25]
+  compare_raw_vs_enhanced: true
